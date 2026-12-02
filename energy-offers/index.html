@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-  <script src="theme.js?v=20261202T063132"></script>
+  <script src="theme.js?v=20261202T102746"></script>
   <title>Comparatore luce e gas</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-  <link rel="stylesheet" href="style.css?v=20261202T063132">
-  <link rel="stylesheet" href="nav.css?v=20261202T063132">
+  <link rel="stylesheet" href="style.css?v=20261202T102746">
+  <link rel="stylesheet" href="nav.css?v=20261202T102746">
 </head>
 <body data-kind="luce">
   <nav class="site-nav" aria-label="Sezioni del sito">
     <a href="./" data-nav="offerte" aria-current="page">Offerte</a>
     <a href="simulatore.html" data-nav="simulatore">Simulatore</a>
-    <a href="#tm" data-nav="tm">Macchina del tempo</a>
+    <a href="#tm" data-nav="tm" aria-label="Macchina del tempo" data-short="Tempo">Macchina del tempo</a>
+    <a href="#mercato" data-nav="mercato">Mercato</a>
     <a href="analisi.html" data-nav="analisi">Analisi</a>
     <button type="button" class="theme-toggle" data-theme-toggle hidden>
       <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -44,9 +45,6 @@
       </button>
       <button role="tab" id="tab-dual" aria-selected="false" data-kind="dual">
         <span aria-hidden="true">⚡🔥</span> Insieme
-      </button>
-      <button role="tab" id="tab-mercato" class="no-tm" aria-selected="false" data-kind="mercato">
-        <span aria-hidden="true">📈</span> Mercato
       </button>
       <span class="tab-ink" aria-hidden="true"></span>
     </nav>
@@ -310,13 +308,13 @@
     <div class="sheet-body" id="sheetBody"></div>
   </article>
 
-  <script src="engine.js?v=20261202T063132"></script>
-  <script src="sim.js?v=20261202T063132"></script>
-  <script src="tm-link.js?v=20261202T063132"></script>
-  <script src="nav.js?v=20261202T063132"></script>
-  <script src="app.js?v=20261202T063132"></script>
-  <script src="bill.js?v=20261202T063132"></script>
-  <script src="bill-upload.js?v=20261202T063132"></script>
-  <script src="market.js?v=20261202T063132"></script>
+  <script src="engine.js?v=20261202T102746"></script>
+  <script src="sim.js?v=20261202T102746"></script>
+  <script src="tm-link.js?v=20261202T102746"></script>
+  <script src="nav.js?v=20261202T102746"></script>
+  <script src="app.js?v=20261202T102746"></script>
+  <script src="bill.js?v=20261202T102746"></script>
+  <script src="bill-upload.js?v=20261202T102746"></script>
+  <script src="market.js?v=20261202T102746"></script>
 </body>
 </html>

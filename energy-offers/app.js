@@ -36,6 +36,14 @@
   let state = Object.assign({}, DEFAULTS);
   try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { /* stato corrotto: default */ }
   state.search = '';
+  // Fino al 2026-11 "mercato" era una fornitura: un profilo salvato allora riparte dalla luce.
+  if (!['luce', 'gas', 'dual'].includes(state.kind)) state.kind = 'luce';
+
+  // Mercato: un modo di index.html come la macchina del tempo, aperto da #mercato
+  // (la voce Mercato della barra). Non cambia la fornitura scelta: uscendo si
+  // torna alla classifica che c'era.
+  const MARKET_HASH = '#mercato';
+  let MARKET = location.hash === MARKET_HASH;
 
   let DATA = null;
   let LIVE = null;               // offerte di oggi, da ripristinare uscendo dalla macchina del tempo
@@ -405,9 +413,12 @@
   }
 
   function syncControls() {
-    document.body.dataset.kind = state.kind;
+    document.body.dataset.kind = MARKET ? 'mercato' : state.kind;
+    NAV.setCurrent(TM.on ? 'tm' : MARKET ? 'mercato' : 'offerte');
+    $('.top h1').textContent = MARKET ? 'Mercato luce e gas' : 'Comparatore luce e gas';
+    document.title = MARKET ? 'Mercato luce e gas' : 'Comparatore luce e gas';
     for (const t of document.querySelectorAll('.tabs button')) t.setAttribute('aria-selected', String(t.dataset.kind === state.kind));
-    const tabIdx = { luce: 0, gas: 1, dual: 2, mercato: 3 }[state.kind] || 0;
+    const tabIdx = { luce: 0, gas: 1, dual: 2 }[state.kind] || 0;
     document.querySelector('.tab-ink').style.transform = `translateX(${tabIdx * 100}%)`;
 
     // luce
@@ -514,7 +525,7 @@
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (state.kind === 'mercato') {
+      if (MARKET) {
         if (window.EnergyMarket) window.EnergyMarket.render();
         return;
       }
@@ -584,10 +595,30 @@
     // slider compatto: compare quando il riquadro grande esce dallo schermo
     const miniToggle = () => {
       const h = [...document.querySelectorAll('.hero')].find((x) => x.offsetParent !== null);
-      $('.top').classList.toggle('show-mini', state.kind !== 'mercato' && !!h && !mq.matches && h.getBoundingClientRect().bottom < 120);
+      $('.top').classList.toggle('show-mini', !MARKET && !!h && !mq.matches && h.getBoundingClientRect().bottom < 120);
     };
     window.addEventListener('scroll', miniToggle, { passive: true });
     window.addEventListener('resize', miniToggle);
+    // Mercato: segue l'hash; "Offerte" ne esce senza ricaricare la pagina.
+    window.addEventListener('hashchange', syncMarket);
+    document.querySelector('.site-nav a[data-nav="offerte"]').addEventListener('click', (e) => {
+      if (!MARKET) return;
+      e.preventDefault();
+      history.pushState(history.state, '', location.pathname + location.search);
+      syncMarket();
+    });
+  }
+
+  // Porta la pagina nel modo che l'indirizzo descrive: #mercato apre il mercato
+  // (uscendo dalla macchina del tempo, che ha solo le offerte di allora), ogni
+  // altro hash lo chiude.
+  function syncMarket() {
+    const on = location.hash === MARKET_HASH;
+    if (on === MARKET) return;
+    MARKET = on;
+    $('#ranking').innerHTML = '';
+    if (on && TM.on) exitTM(); else update({});
+    window.scrollTo({ top: 0 });
   }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -897,7 +928,6 @@
 
   function syncTimeMachine() {
     document.body.classList.toggle('tm-on', TM.on);
-    NAV.setCurrent(TM.on ? 'tm' : 'offerte');
     if (!TM.on || !TM.index) return;
     const months = TM.index.months, i = months.findIndex((x) => x.m === TM.month);
     const meta = DATA.time_machine;
@@ -971,7 +1001,7 @@
       if (req !== tmRequest) return;
       TM.on = true; TM.month = m;
       if (want && want.v) TM.mode = want.v;
-      const kind = (want && want.k) || (state.kind === 'mercato' ? 'luce' : state.kind);
+      const kind = (want && want.k) || state.kind;
       setData(d);
       update({ kind });
       window.scrollTo({ top: 0, behavior: scrollBehavior() });
@@ -1035,7 +1065,7 @@
   }
 
   window.EnergyApp = {
-    data: () => DATA, state: () => state, update, compute, openRow, badges,
+    data: () => DATA, state: () => state, marketOn: () => MARKET, update, compute, openRow, badges,
     fmt: { nf0, nf2, nf3, nf4, eur, eur2, esc, monthLabel },
   };
 

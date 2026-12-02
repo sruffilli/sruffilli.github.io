@@ -1,4 +1,5 @@
-/* market.js — tab "Mercato": grafici PUN/PSV (SVG fatto a mano) e curiosità sulle offerte.
+/* market.js — Mercato, un modo di index.html (#mercato, voce della barra di navigazione):
+ * grafici PUN/PSV (SVG fatto a mano) e curiosità sulle offerte.
  *
  * I dati delle serie arrivano da offers.json → market (PUN dall'API Esiti GME, PSV
  * dai prezzi pubblicati da ARERA).
@@ -542,13 +543,13 @@
 
   let rz = 0;
   window.addEventListener('resize', () => {
-    if (!ready || A().state().kind !== 'mercato') return;
+    if (!ready || !A().marketOn()) return;
     clearTimeout(rz);
     rz = setTimeout(() => charts.forEach((d) => d()), 150);
   });
 
   window.EnergyMarket = {
-    ready() { ready = true; if (A().state().kind === 'mercato') render(); },
+    ready() { ready = true; if (A().marketOn()) render(); },
     render,
   };
 })();

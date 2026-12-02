@@ -168,7 +168,7 @@ h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
 .sub { margin: 0; color: var(--muted); font-size: 12.5px; }
 
 .tabs {
-  position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
   background: var(--bg-2); border-radius: 14px; padding: 4px;
 }
 .tabs button {
@@ -178,7 +178,7 @@ h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
 }
 .tabs button[aria-selected="true"] { color: var(--text); }
 .tab-ink {
-  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4);
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3);
   background: var(--card); border-radius: 10px; box-shadow: var(--shadow);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
@@ -483,7 +483,7 @@ details.card > summary .eyebrow { flex: 1; }
 /* ---------- tab Mercato ---------- */
 :root { --c-pun: #f2a900; --c-psv: #2f7bff; --c-alt: #7c5cff; }
 .market { display: none; padding: 14px 14px 40px; max-width: 1240px; margin: 0 auto; }
-body[data-kind="mercato"] .layout { display: none; }
+body[data-kind="mercato"] .layout, body[data-kind="mercato"] .tabs { display: none; }
 body[data-kind="mercato"] .market { display: block; }
 body[data-kind="mercato"] .logo::after { content: "📈"; }
 .market .card { margin-bottom: 12px; }
@@ -646,8 +646,6 @@ body.tm-on .top::after {
   background-size: 200% 100%; animation: tm-flow 6s linear infinite;
 }
 body.tm-on .no-tm { display: none !important; }
-body.tm-on .tabs { grid-template-columns: repeat(3, 1fr); }
-body.tm-on .tab-ink { width: calc((100% - 8px) / 3); }
 .tm-only { display: none; }
 body.tm-on .tm-only { display: inline; }
 

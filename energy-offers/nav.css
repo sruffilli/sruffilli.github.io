@@ -74,9 +74,18 @@
   --nav-cur: #2b3040;
   --nav-focus: #8fb4ff;
 }
-/* le quattro voci e il pulsante del tema stanno in una riga da 385 px in su; sotto la riga scorre di lato */
-@media (max-width: 420px) {
+/* le cinque voci e il pulsante del tema stanno in una riga da 446 px in su (13 px) e da
+   527 px in su (14 px); sotto, con «Tempo» al posto di «Macchina del tempo», da 360 px */
+@media (max-width: 539px) {
   .site-nav { gap: 0; font-size: 13px; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
   .site-nav a { padding: 0 6px; }
 }
+/* sotto i 446 px «Macchina del tempo» diventa «Tempo» (data-short; il nome accessibile resta
+   quello lungo, da aria-label), così le cinque voci e il pulsante del tema stanno in una riga */
+@media (max-width: 445px) {
+  .site-nav a[data-short] { font-size: 0; }
+  .site-nav a[data-short]::after { content: attr(data-short); font-size: 13px; }
+}
+/* a 360 px mancavano 2 px: un pixel in meno di margine per voce */
+@media (max-width: 370px) { .site-nav a { padding: 0 5px; } }
 @media (min-width: 960px) { .site-nav { padding: 6px 22px; } }

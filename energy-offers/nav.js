@@ -1,11 +1,12 @@
 /*
  * nav.js — barra di navigazione comune (nav.css): Offerte, Simulatore,
- * Macchina del tempo, Analisi.
+ * Macchina del tempo, Mercato, Analisi.
  *
- * La macchina del tempo è un modo di index.html: la sua voce porta a
- * index.html#tm, che la apre sul mese di partenza. Esiste solo se è pubblicato
- * history/index.json: qui lo si scarica una volta e, se manca o è vuoto, la
- * voce sparisce. index.html usa la stessa richiesta (EnergyNav.history).
+ * Macchina del tempo e Mercato sono modi di index.html: le loro voci portano a
+ * index.html#tm, che apre la macchina del tempo sul mese di partenza, e a
+ * index.html#mercato, i grafici degli indici all'ingrosso. La macchina del
+ * tempo esiste solo se è pubblicato history/index.json: qui lo si scarica una
+ * volta e, se manca o è vuoto, la sua voce sparisce. index.html usa la stessa richiesta (EnergyNav.history).
  *
  * Il pulsante del tema (theme.js: automatico, chiaro, scuro) sta nella stessa
  * barra. Il markup è statico e nascosto: si mostra solo quando qui lo si collega,
@@ -20,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function (doc) {
   'use strict';
 
-  const ENTRIES = ['offerte', 'simulatore', 'tm', 'analisi'];
+  const ENTRIES = ['offerte', 'simulatore', 'tm', 'mercato', 'analisi'];
 
   // Un indice della macchina del tempo utilizzabile: almeno un mese pubblicato.
   const hasMonths = (ix) => !!(ix && Array.isArray(ix.months) && ix.months.length);
