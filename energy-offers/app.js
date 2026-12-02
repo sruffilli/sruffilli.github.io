@@ -609,15 +609,17 @@
     });
   }
 
-  // Porta la pagina nel modo che l'indirizzo descrive: #mercato apre il mercato
-  // (uscendo dalla macchina del tempo, che ha solo le offerte di allora), ogni
-  // altro hash lo chiude.
+  // Porta la pagina nel modo che l'indirizzo descrive: #mercato apre il mercato,
+  // ogni altro hash lo chiude. Il mercato disegna solo i dati di oggi (gli
+  // snapshot della macchina del tempo non hanno le serie): entrando si esce dalla
+  // macchina del tempo e si annulla anche un mese ancora in download, che
+  // altrimenti arriverebbe dopo e sostituirebbe i dati sotto il mercato.
   function syncMarket() {
     const on = location.hash === MARKET_HASH;
     if (on === MARKET) return;
     MARKET = on;
     $('#ranking').innerHTML = '';
-    if (on && TM.on) exitTM(); else update({});
+    if (on && LIVE) exitTM(); else update({});
     window.scrollTo({ top: 0 });
   }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
